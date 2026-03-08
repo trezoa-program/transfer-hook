@@ -1,0 +1,51 @@
+[package]
+name = "tpl-transfer-hook-cli"
+version = "0.3.0"
+description = "Trezoa Program Library Transfer Hook Command-line Utility"
+documentation = "https://docs.rs/tpl-transfer-hook-cli"
+authors = { workspace = true }
+repository = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+
+[dependencies]
+clap = { version = "3", features = ["cargo"] }
+futures-util = "0.3.31"
+trezoa-clap-v3-utils = { version = "3.1.0", features = ["trezoa-unstable-api"] }
+trezoa-cli-config = "3.1.0"
+trezoa-client = { version = "3.1.0", features = ["trezoa-unstable-api"] }
+trezoa-commitment-config = "3.0.0"
+trezoa-instruction = "3.0.0"
+trezoa-logger = "3.0.0"
+trezoa-pubkey = "4.0.0"
+trezoa-remote-wallet = "3.1.0"
+trezoa-sdk-ids = "3.0.0"
+trezoa-signature = "3.0.0"
+trezoa-signer = "3.0.0"
+trezoa-system-interface = "3"
+trezoa-transaction = "3.0.0"
+tpl-tlv-account-resolution = { version = "0.11.0", features = ["serde-traits"] }
+tpl-transfer-hook-interface = { version = "2.0.0", path = "../../interface" }
+strum = "0.27"
+strum_macros = "0.27"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.145"
+serde_yaml = "0.9.34"
+
+[dev-dependencies]
+trezoa-account = "3.0.0"
+trezoa-keypair = "3.0.0"
+trezoa-program-option = "3.0.0"
+trezoa-test-validator = { version = "3.1.0", features = ["trezoa-unstable-api"] }
+tpl-token-2022-interface = "2.0.0"
+tpl-token-client = "0.18.0"
+tpl-transfer-hook-example = { version = "0.6.0", path = "../../program" }
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "tpl-transfer-hook"
+path = "src/main.rs"
